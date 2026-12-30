@@ -8,36 +8,292 @@ html {
   block-size: 100%;
 }
 
+h1, h2, h3, h4, p, ul, ol, li, blockquote, fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
 .page {
   inline-size: 1200px;
   block-size: 100%;
   margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   color: #fff;
   font-family: 'Fira Sans Condensed', sans-serif;
   font-size: 18px;
   background-color: #1b1919;
 }
 
-h1,
-h2,
-h3,
-h4,
-p,
-ul,
-ol,
-li,
-blockquote,
-fieldset {
-  margin: 0;
-  padding: 0;
+.content {
+  display: flex;
+  align-items: flex-end;
+  width: 1140px;
+  gap: 30px;
 }
 
-ul,
-ol {
-  list-style: none;
+.result {
+  display: flex;
+  flex-direction: column;
 }
 
-/* Кастомный скроллбар */
+.video-box {
+  position: relative;
+  width: 100%;
+  height: 386px;
+  margin-bottom: 20px;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.search-form {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.search-group {
+  border: none;
+}
+
+.group-title {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.2;
+  margin-bottom: 5px;
+}
+
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  cursor: pointer;
+}
+
+.text-input {
+  font-family: inherit;
+  font-size: inherit;
+  color: #fff;
+  background-color: transparent;
+  border: none;
+  border-top: 1px solid #fff;
+  border-bottom: 1px solid #fff;
+  appearance: none;
+  padding: 5px 0;
+  width: 100%;
+}
+
+.text-input::placeholder {
+  color: rgb(255 255 255 / 0.7);
+}
+
+.text-input:focus {
+  outline: none;
+}
+
+.field-label:has(.text-input:focus-visible) {
+  outline: 1px solid #fff;
+}
+
+.checkbox-row {
+  display: flex;
+  gap: 15px;
+}
+
+.pseudo-checkbox {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #fff;
+  padding: 1px;
+}
+
+.pseudo-checkbox::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+  opacity: 0;
+}
+
+.checkbox:checked + .pseudo-checkbox::after {
+  opacity: 1;
+}
+
+.field-label:hover .label-text {
+  text-decoration: underline;
+}
+
+.field-label:has(.checkbox:focus-visible) {
+  outline: 1px solid #fff;
+}
+
+.button {
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  background-color: transparent;
+  border: 1px solid #fff;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+
+.submit-button {
+  width: 194px;
+  align-self: flex-end;
+}
+
+.more-button {
+  width: 100%;
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+.button:active {
+  background-color: #545050;
+}
+
+.button:focus {
+  outline: none;
+}
+
+.button:focus-visible {
+  outline: 1px solid #fff;
+}
+
+.details {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  padding: 20px;
+}
+
+.details > *:not(:last-child) {
+  margin-bottom: 20px;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 75px;
+  line-height: 0.94;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.accent {
+  color: #545050;
+}
+
+.list-box {
+  position: relative;
+  height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-item {
+  padding-left: 3px;
+  padding-right: 3px;
+}
+
+.card-link {
+  display: block;
+  text-decoration: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.card-link_current {
+  background-color: #545050;
+}
+
+.card-link:active {
+  background-color: #545050;
+}
+
+.card-link:hover .card-title,
+.card-link:hover .card-desc {
+  text-decoration: underline;
+}
+
+.card-link:focus {
+  outline: none;
+}
+
+.card-link:focus-visible {
+  outline: 1px solid #fff;
+}
+
+.video-card {
+  display: flex;
+  align-items: flex-start;
+}
+
+.card-thumb {
+  height: 103px;
+  min-width: 150px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.card-info {
+  flex-grow: 1;
+}
+
+.card-title {
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-desc {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 0.9;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .custom-scrollbar::-webkit-scrollbar {
   width: 4px;
 }
@@ -47,5 +303,14 @@ ol {
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: #D9D9D9;
+  background-color: #d9d9d9;
+}
+
+.preloader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
 }
